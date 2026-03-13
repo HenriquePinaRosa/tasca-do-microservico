@@ -1,0 +1,29 @@
+services:
+
+  product-service:
+    build:
+      context: ./product-service
+    container_name: tasca-products
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://34.175.79.53:5432/tascadb
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: "1!Rosapi"
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+
+  order-service:
+    build:
+      context: ./order-service
+    container_name: tasca-orders
+    ports:
+      - "8081:8081"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://34.175.79.53:5432/tascadb
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: "1!Rosapi"
+      SPRING_DATASOURCE_DRIVER_CLASS_NAME: org.postgresql.Driver
+      SPRING_JPA_DATABASE_PLATFORM: org.hibernate.dialect.PostgreSQLDialect
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+    depends_on:
+      - product-service
